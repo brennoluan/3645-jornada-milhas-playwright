@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test';
 
 test.describe('Página Inicial', () => {
   test('Deve visitar a pagina inicial', async ({ page }) => {
-    await page.goto('http://localhost:4200');
+    await page.goto('/');
     await expect(page).toHaveTitle('Jornada Milhas');
 
-    const tituloPassagens = page.getByRole('heading', { name: 'Passagens' });
+    const tituloPassagens = page.getByTestId('titulo-passagens');
     await expect(tituloPassagens).toBeVisible();
   });
 });
