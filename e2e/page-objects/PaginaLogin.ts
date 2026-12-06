@@ -30,4 +30,9 @@ export default class PaginaLogin {
   async loginFeitoComSucesso() {
     await expect(this.page).toHaveURL('/home');
   }
+
+  async estaMostrandoMensagemDeErro(mensagem: string) {
+    const elementoDeErro = this.page.getByText(mensagem);
+    await expect(elementoDeErro).toBeVisible();
+  }
 }
