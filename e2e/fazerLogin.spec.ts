@@ -7,5 +7,7 @@ test.describe('Pagina de Login', () => {
   }) => {
     const paginaLogin = new PaginaLogin(page);
     await paginaLogin.visitar();
+    await paginaLogin.fazerLogin('teste@teste.com', '123456');
+    await paginaLogin.loginFeitoComSucesso();
   });
 });
