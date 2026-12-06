@@ -18,13 +18,15 @@ test.describe('Buscar Passagens', () => {
       'rio de janeiro',
     );
 
-    await paginaPrincipal.definirData(new Date());
+    const dataIda = new Date();
+    await paginaPrincipal.definirDataIda(dataIda);
     await paginaPrincipal.buscarPassagens();
 
     await paginaPrincipal.estaMostrandoPassagem(
       'Somente ida',
       'Minas Gerais',
       'Rio de Janeiro',
+      dataIda,
     );
   });
 });
