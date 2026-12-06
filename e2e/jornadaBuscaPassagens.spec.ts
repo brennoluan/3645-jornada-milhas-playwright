@@ -17,5 +17,8 @@ test.describe('Buscar Passagens', () => {
       'minas gerais',
       'rio de janeiro',
     );
+
+    await paginaPrincipal.definirData(new Date());
+    await paginaPrincipal.buscarPassagens();
   });
 });
